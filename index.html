@@ -186,11 +186,11 @@
   .hotspot {
     position: absolute;
     transform: translate(-50%, -50%);
-    background: rgba(74, 34, 52, 0.84);
+    background: rgba(255, 242, 247, 0.92);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.16);
+    color: #7A2E4D;
+    border: 1.5px solid #F7B6CD;
     border-radius: 999px;
     padding: 3.5px 8px;
     font-size: 10.5px;
@@ -200,13 +200,25 @@
     gap: 5px;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    box-shadow: 0 3px 10px rgba(216, 75, 126, 0.16);
     transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .hotspot .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F472B6;
+    display: inline-block;
   }
   .hotspot:active { transform: translate(-50%, -50%) scale(0.94); }
   .hotspot.selected {
-    background: #EC407A;
-    border-color: #FFD1DF;
+    background: linear-gradient(135deg, #FF9EBB 0%, #F472B6 100%);
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(244, 114, 182, 0.35);
+  }
+  .hotspot.selected .dot {
+    background: #FFFFFF;
   }
   .motion-on .hotspot {
     animation: floaty 3.2s ease-in-out infinite;
