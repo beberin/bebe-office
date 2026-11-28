@@ -334,8 +334,8 @@
   .labels-off .hotspot[data-zone="aion2"]   { left: 54% !important; top: 47% !important; }
   .labels-off .hotspot[data-zone="lounge"]  { left: 20% !important; top: 73% !important; }
   .labels-off .hotspot {
-    width: 24px;
-    height: 24px;
+    width: 15px;
+    height: 15px;
     padding: 0;
     justify-content: center;
     background: transparent;
@@ -344,6 +344,11 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
+  }
+  .labels-off .hotspot::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
   }
   .labels-off .hotspot.selected {
     background: transparent;
