@@ -335,17 +335,26 @@
   .labels-off .hotspot[data-zone="lounge"]  { left: 26.5% !important; top: 75.5% !important; }
   .labels-off .hotspot[data-zone="ai"]      { left: 69.5% !important; top: 68.0% !important; }
   .labels-off .hotspot {
+    display: block;
     width: 3.5%;
-    aspect-ratio: 1;
-    height: auto;
+    height: 5.25%;
+    margin-left: -1.75%;
+    margin-top: -2.625%;
+    transform: none;
     padding: 0;
-    justify-content: center;
     background: transparent;
     border: none;
     border-radius: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
+  }
+  .motion-on.labels-off .hotspot {
+    animation: floaty-off 3.2s ease-in-out infinite;
+  }
+  @keyframes floaty-off {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
   }
   .labels-off .hotspot::after {
     content: "";
@@ -356,7 +365,7 @@
     background: transparent;
     border: none;
     box-shadow: none;
-    transform: translate(-50%, -50%) scale(1.18);
+    transform: scale(1.18);
   }
   .labels-off .hotspot.selected .char-icon img {
     filter: drop-shadow(0 0 5px rgba(236, 64, 122, 0.85)) drop-shadow(0 3px 6px rgba(150, 50, 90, 0.3));
