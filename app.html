@@ -411,6 +411,9 @@
 
   /* ===== 방 태그 → 지도 아래 상세 카드에 실제 카드 붙여 보여주기 ===== */
   .detail-embed { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #FFF9FB; }
+  .detail-embed, .detail-embed * { word-break: keep-all; }
+  .detail-embed .item-top { flex-wrap: wrap; gap: 4px 8px; }
+  .detail-embed .item-meta { white-space: nowrap; }
   .detail-link { margin-top: 10px; width: 100%; border: 1px solid var(--line); background: #FFF0F5; color: #C2185B; font-weight: 700; font-size: 12px; padding: 9px; border-radius: 12px; cursor: pointer; font-family: inherit; }
 </style>
 </head>
