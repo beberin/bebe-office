@@ -371,6 +371,30 @@
     filter: drop-shadow(0 0 5px rgba(236, 64, 122, 0.85)) drop-shadow(0 3px 6px rgba(150, 50, 90, 0.3));
   }
   .hidden { display: none; }
+
+  /* ===== 오늘의 영어방 (신규 코너 전용 클래스, 기존 레이아웃에는 영향 없음) ===== */
+  .enroom-head { font-size: 12px; font-weight: 800; color: #C2185B; margin: 1px 0 2px; }
+  .enroom-hint { font-size: 11px; color: var(--muted); margin: 0 0 2px; }
+  .enroom-row { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .enroom-row:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+  .enroom-letter { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 10px; background: var(--pink-soft); color: #C2185B; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .enroom-body { flex: 1; min-width: 0; }
+  .enroom-sound { font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .enroom-sound span { font-weight: 600; font-size: 11px; color: var(--muted); }
+  .enroom-words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .enroom-word { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 1px solid var(--line); background: #FFFFFF; border-radius: 12px; padding: 5px 10px; font-family: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .enroom-word .en { font-size: 12px; font-weight: 800; line-height: 1.25; }
+  .enroom-word .sub { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .enroom-word .sub b { color: #C2185B; font-weight: 800; }
+  .enroom-word:active, .enroom-word.playing { background: #FFE3EE; }
+  .enroom-sentence { margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: var(--pink-soft); border: 1px solid var(--line); }
+  .enroom-sentence-label { font-size: 10.5px; font-weight: 800; color: #C2185B; letter-spacing: 0.2px; }
+  .enroom-sentence-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+  .enroom-sentence-text { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.35; }
+  .enroom-sentence-text .krr { display: block; font-size: 11.5px; font-weight: 800; color: #C2185B; margin-top: 3px; }
+  .enroom-sentence-text .ko { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .enroom-play { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #FFFFFF; font-size: 14px; line-height: 1; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .enroom-play:active, .enroom-play.playing { background: #FFE3EE; }
 </style>
 </head>
 <body>
@@ -596,6 +620,49 @@
         <div class="item-desc">카드마다 월 목표 30만 원, 지금은 기록 0건이에요. 미니앱에서 + 기록으로 넣거나 나한테 말해 주시면 여기에도 같이 띄울게요. (⋯ → 공유에서 보기 전용 링크를 켜서 보내주시면 바로가기 버튼도 달아드릴게요.)</div>
       </div>
     </div>
+    <!-- ===== 📚 오늘의 영어방 · 파닉스 기초 (신규 코너) ===== -->
+    <div class="card" id="englishRoom">
+      <span class="badge-soft">📚 오늘의 영어방 · 파닉스 기초</span>
+      <div class="enroom-head">1단계 · 영어 읽는 법 (오늘의 알파벳 3개)</div>
+      <div class="enroom-hint">🔊 를 누르면 발음이 나와요.</div>
+      <div class="enroom-row">
+        <div class="enroom-letter">A</div>
+        <div class="enroom-body">
+          <div class="enroom-sound">[애] <span>입을 크게 벌리고 “애~”</span></div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Apple', this)"><span class="en">Apple 🔊</span><span class="sub"><b>[애플]</b> 사과</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Apt', this)"><span class="en">Apt 🔊</span><span class="sub"><b>[앱트]</b> 아파트</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="enroom-row">
+        <div class="enroom-letter">B</div>
+        <div class="enroom-body">
+          <div class="enroom-sound">[브] <span>두 입술을 붙였다 떼며 “ㅂ”</span></div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Bebe', this)"><span class="en">Bebe 🔊</span><span class="sub"><b>[베베]</b> 내 이름</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Book', this)"><span class="en">Book 🔊</span><span class="sub"><b>[북]</b> 책</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="enroom-row">
+        <div class="enroom-letter">C</div>
+        <div class="enroom-body">
+          <div class="enroom-sound">[크] <span>목 뒤에서 바람 터뜨리며 “ㅋ”</span></div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Card', this)"><span class="en">Card 🔊</span><span class="sub"><b>[카드]</b> 신용카드</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Check', this)"><span class="en">Check 🔊</span><span class="sub"><b>[체크]</b> 확인</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="enroom-sentence">
+        <div class="enroom-sentence-label">오늘의 실전 한마디</div>
+        <div class="enroom-sentence-row">
+          <div class="enroom-sentence-text">“Please hold it for pickup.”<span class="krr">[플리즈 홀드 잇 포 픽업]</span><span class="ko">반송하지 말고 보관해 주세요.</span></div>
+          <button type="button" class="enroom-play" onclick="bebeSay('Please hold it for pickup.', this)" aria-label="문장 발음 듣기">🔊</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="panel-memo" class="hidden">
@@ -760,6 +827,27 @@ document.getElementById("saveMemo").addEventListener("click", () => {
   loadMemos();
 });
 loadMemos();
+</script>
+<script>
+/* ===== 📚 오늘의 영어방 · 발음 재생 (en-US, rate 0.85) ===== */
+function bebeSay(text, btn) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.85;
+    var v = (window.speechSynthesis.getVoices() || []).filter(function (x) {
+      return /^en[-_]US/i.test(x.lang);
+    })[0];
+    if (v) u.voice = v;
+    if (btn) {
+      btn.classList.add("playing");
+      setTimeout(function () { btn.classList.remove("playing"); }, 600);
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
 </script>
 </body>
 </html>
