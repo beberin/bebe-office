@@ -891,8 +891,23 @@ document.getElementById("saveMemo").addEventListener("click", () => {
 loadMemos();
 </script>
 <script>
-/* ===== 📚 오늘의 영어방 · 발음 재생 (en-US, rate 0.85) ===== */
-function bebeSay(text, btn) {
+/* ===== 📚 오늘의 영어방 · 발음 재생 (실제 MP3, iOS 인앱 웹뷰 대응) ===== */
+var bebeAudio = null;
+var BEBE_AUDIO_MAP = {
+  "Apple": "apple",
+  "Apt": "apt",
+  "Bebe": "bebe",
+  "Book": "book",
+  "Card": "card",
+  "Check": "check",
+  "Water": "water",
+  "Coffee": "coffee",
+  "Help": "help",
+  "Open": "open",
+  "Receipt": "receipt",
+  "Excuse me": "excuse_me"
+};
+function bebeSayFallback(text) {
   try {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
@@ -903,12 +918,32 @@ function bebeSay(text, btn) {
       return /^en[-_]US/i.test(x.lang);
     })[0];
     if (v) u.voice = v;
-    if (btn) {
-      btn.classList.add("playing");
-      setTimeout(function () { btn.classList.remove("playing"); }, 600);
-    }
     window.speechSynthesis.speak(u);
   } catch (e) {}
+}
+function bebeSay(text, btn) {
+  if (btn) {
+    btn.classList.add("playing");
+    setTimeout(function () { btn.classList.remove("playing"); }, 600);
+  }
+  if (bebeAudio) {
+    try { bebeAudio.pause(); bebeAudio.currentTime = 0; } catch (e) {}
+    bebeAudio = null;
+  }
+  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  var key = BEBE_AUDIO_MAP[text];
+  if (!key) { bebeSayFallback(text); return; }
+  try {
+    var audio = new Audio("audio/" + key + ".mp3");
+    audio.preload = "auto";
+    bebeAudio = audio;
+    var pr = audio.play();
+    if (pr && typeof pr.catch === "function") {
+      pr.catch(function () { bebeSayFallback(text); });
+    }
+  } catch (e) {
+    bebeSayFallback(text);
+  }
 }
 </script>
 </body>
