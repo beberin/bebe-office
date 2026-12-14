@@ -404,6 +404,18 @@
   .enroom-wordgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .enroom-wordgrid .enroom-word { background: #FFFFFF; width: 100%; padding: 6px 9px; }
   .enroom-wordgrid .enroom-word .sub { word-break: keep-all; }
+  /* ===== 🔤 발음 기호 읽기 (신규 코너 전용, 기존 레이아웃 불변) ===== */
+  .ipa-head { margin: 14px 0 3px; font-size: 12px; font-weight: 800; color: #C2185B; }
+  .ipa-head span { font-weight: 600; font-size: 10.5px; color: var(--muted); }
+  .ipa-tip { margin: 0 0 4px; padding: 8px 10px; border-radius: 12px; background: #FFF0F5; border: 1px dashed #F7B6CD; font-size: 11px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+  .ipa-tip b { color: #C2185B; }
+  .ipa-ex { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .ipa-row { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .ipa-row:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+  .ipa-sym { flex: 0 0 44px; width: 44px; min-height: 30px; border-radius: 10px; background: #FFF0F5; border: 1px solid #F7B6CD; color: #C2185B; font-size: 13px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; justify-content: center; }
+  .ipa-body { flex: 1; min-width: 0; }
+  .ipa-sound { font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .ipa-sound .sym { color: #C2185B; }
 
   /* ===== 이름표 OFF일 때 새 방(영어방·카드실적) 미니 스티커 ===== */
   .hotspot .char-icon.emoji { display: none; align-items: center; justify-content: center; font-size: 9px; line-height: 1; background: linear-gradient(160deg, #FFF7FA, #FFE3EE); border: 1px solid #F7B6CD; border-radius: 50%; box-shadow: 0 3px 6px rgba(150, 50, 90, 0.28); }
@@ -708,6 +720,148 @@
           <button type="button" class="enroom-word" onclick="bebeSay('Thank', this)"><span class="en">Thank 🔊</span><span class="sub"><b>[땡크]</b> 고마워하다</span></button>
         </div>
       </div>
+      <div class="ipa-head">🔤 발음 기호 읽기 <span>기호만 봐도 읽을 수 있어요</span></div>
+      <div class="ipa-tip"><b>ˈ</b> 작은 위따옴표가 붙은 <b>바로 뒤 음절</b>을 세게 읽고, <b>ː</b> 점 두 개가 붙으면 소리를 <b>길게</b> 끌어요!<span class="ipa-ex">About [əˈbaʊt] → 어<b>바웃</b> · See [siː] → 씨~</span></div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[θ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">혀끝을 윗니·아랫니 사이에 살짝 대고 바람 빼듯 ‘쓰’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Think', this)"><span class="en">Think 🔊</span><span class="sub"><b>띵크</b> [θɪŋk]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Thank', this)"><span class="en">Thank 🔊</span><span class="sub"><b>땡크</b> [θæŋk]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ð]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">혀끝을 살짝 대고 목 울리며 ‘드/즈’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('This', this)"><span class="en">This 🔊</span><span class="sub"><b>디스</b> [ðɪs]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('That', this)"><span class="en">That 🔊</span><span class="sub"><b>댓</b> [ðæt]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ʃ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">조용히 하듯 입술 내밀고 ‘쉬’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('She', this)"><span class="en">She 🔊</span><span class="sub"><b>쉬</b> [ʃiː]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Shop', this)"><span class="en">Shop 🔊</span><span class="sub"><b>샵</b> [ʃɑːp]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[tʃ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">혀를 떼며 힘 있게 ‘취/츠’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Chair', this)"><span class="en">Chair 🔊</span><span class="sub"><b>체어</b> [tʃer]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Check', this)"><span class="en">Check 🔊</span><span class="sub"><b>체크</b> [tʃek]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ʒ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">부드럽게 목 울리며 ‘쥐’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Vision', this)"><span class="en">Vision 🔊</span><span class="sub"><b>비전</b> [ˈvɪʒən]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Measure', this)"><span class="en">Measure 🔊</span><span class="sub"><b>메저</b> [ˈmeʒər]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ŋ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">콧소리로 받침 ‘응’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Sing', this)"><span class="en">Sing 🔊</span><span class="sub"><b>싱</b> [sɪŋ]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('King', this)"><span class="en">King 🔊</span><span class="sub"><b>킹</b> [kɪŋ]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[æ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">입을 위아래·양옆으로 크게 벌리고 ‘애’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Apple', this)"><span class="en">Apple 🔊</span><span class="sub"><b>애플</b> [ˈæpl]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Cat', this)"><span class="en">Cat 🔊</span><span class="sub"><b>캣</b> [kæt]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[e]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">가볍고 짧게 ‘에’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Egg', this)"><span class="en">Egg 🔊</span><span class="sub"><b>에그</b> [eɡ]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Bed', this)"><span class="en">Bed 🔊</span><span class="sub"><b>베드</b> [bed]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[iː]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">입꼬리 당기며 길게 ‘이~’ <span class="sym">(ː = 길게)</span></div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('See', this)"><span class="en">See 🔊</span><span class="sub"><b>씨~</b> [siː]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Tea', this)"><span class="en">Tea 🔊</span><span class="sub"><b>티~</b> [tiː]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ɪ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">힘 빼고 짧게 ‘이’ (에와 이 사이)</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Sit', this)"><span class="en">Sit 🔊</span><span class="sub"><b>싯</b> [sɪt]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Milk', this)"><span class="en">Milk 🔊</span><span class="sub"><b>밀크</b> [mɪlk]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ʌ]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">입에 힘 빼고 짧게 ‘어’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Cup', this)"><span class="en">Cup 🔊</span><span class="sub"><b>컵</b> [kʌp]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Love', this)"><span class="en">Love 🔊</span><span class="sub"><b>러브</b> [lʌv]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ə]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">영어에서 제일 흔한 약한 ‘어’ (슈와)</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('About', this)"><span class="en">About 🔊</span><span class="sub"><b>어바웃</b> [əˈbaʊt]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Sofa', this)"><span class="en">Sofa 🔊</span><span class="sub"><b>소파</b> [ˈsoʊfə]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[ɑː]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">목 열고 길게 ‘아~’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Car', this)"><span class="en">Car 🔊</span><span class="sub"><b>카~</b> [kɑːr]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Hot', this)"><span class="en">Hot 🔊</span><span class="sub"><b>핫</b> [hɑːt]</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-row">
+        <div class="ipa-sym">[uː]</div>
+        <div class="ipa-body">
+          <div class="ipa-sound">입술 둥글게 모으고 길게 ‘우~’</div>
+          <div class="enroom-words">
+            <button type="button" class="enroom-word" onclick="bebeSay('Food', this)"><span class="en">Food 🔊</span><span class="sub"><b>푸~드</b> [fuːd]</span></button>
+            <button type="button" class="enroom-word" onclick="bebeSay('Moon', this)"><span class="en">Moon 🔊</span><span class="sub"><b>무~운</b> [muːn]</span></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -957,7 +1111,29 @@ var BEBE_AUDIO_MAP = {
   "Lamp": "lamp",
   "Love": "love",
   "Close": "close",
-  "Thank": "thank"
+  "Thank": "thank",
+  "Think": "think",
+  "This": "this",
+  "That": "that",
+  "She": "she",
+  "Shop": "shop",
+  "Chair": "chair",
+  "Vision": "vision",
+  "Measure": "measure",
+  "Sing": "sing",
+  "King": "king",
+  "Cat": "cat",
+  "Bed": "bed",
+  "See": "see",
+  "Tea": "tea",
+  "Sit": "sit",
+  "Milk": "milk",
+  "Cup": "cup",
+  "About": "about",
+  "Sofa": "sofa",
+  "Car": "car",
+  "Hot": "hot",
+  "Moon": "moon"
 };
 function bebeSayFallback(text) {
   try {
